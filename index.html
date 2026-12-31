@@ -22,6 +22,8 @@ h1{color:#e33;margin-top:0}
 <li>Курок: стрелять, ставить NPC, заводить бензопилу</li>
 <li>Кирка: левый стик ходить, A прыжок, правый стик вниз присесть, курок цепляться киркой, медленно вести остриём по NPC рисовать</li>
 <li>Больница: положи тело на стол и поднеси к нему оторванные части</li>
+<li>Брут: боковая кнопка берёт NPC, курок сжимает</li>
+<li>Монстры: B снимает встроенное оружие, пальцы двигаются курком и боковой кнопкой</li>
 <li>B: спавнер. Правый стик: поворот. Левый стик: бег</li>
 <li>Крюк-кошка: держи курок, чтобы лететь к стене или тянуть NPC</li>
 </ul>
@@ -66,7 +68,7 @@ function mesh(c,sx,sy,sz){const m=new THREE.Mesh(boxGeo,mat(c));m.scale.set(sx,s
 
 /* ---------- язык ---------- */
 let lang=0; /* 0 русский, 1 українська, 2 English */
-const WORDS=`Оружие|Зброя|Weapons;Карты|Карти|Maps;Прочее|Інше|Other;Кулаки|Кулаки|Fists;Спавнер|Спавнер|Spawner;Меч|Меч|Sword;Катана|Катана|Katana;Мачете|Мачете|Machete;Нож|Ніж|Knife;Тесак|Тесак|Cleaver;Топор|Сокира|Axe;Кирка|Кирка|Pickaxe;Коса|Коса|Scythe;Копьё|Спис|Spear;Кувалда|Кувалда|Sledgehammer;Бита|Бита|Bat;Лом|Лом|Crowbar;Сковорода|Сковорода|Pan;Бензопила|Бензопила|Chainsaw;Пистолет|Пістолет|Pistol;Дробовик|Дробовик|Shotgun;Автомат|Автомат|Rifle;Крюк-кошка|Гак-кішка|Grapple;Гуляющий|Гуляка|Walker;Стоячий|Стоячий|Idle;Боец|Боєць|Brawler;С мечом|З мечем|Swordsman;С кувалдой|З кувалдою|Hammerer;С ножом|З ножем|Knifer;С пилой|З пилкою|Sawer;Дерётся с NPC|Б'ється з NPC|Fights NPCs;Мутант|Мутант|Mutant;Великан|Велетень|Giant;Мелкий|Малий|Tiny;Грапплер|Граплер|Grappler;Стать Киркой|Стати Киркою|Become Pickman;Тату-игла|Тату-голка|Tattoo needle;Кирка-рука|Кирка-рука|Pick arm;каменный|кам'яний|stone;Арена|Арена|Arena;Лабиринт|Лабіринт|Maze;Площадка|Майданчик|Playground;Больница|Лікарня|Hospital;Небоскрёбы|Хмарочоси|Skyscrapers;Луна|Місяць|Moon;Лес|Ліс|Forest;Улица|Вулиця|Street;Подвал|Підвал|Basement;Стать монстром|Стати монстром|Become monster;Стать Грапплером|Стати Граплером|Become Grappler;Стать собой|Стати собою|Become yourself;Блок|Блок|Block;Взрыв|Вибух|Explosion;Очистить|Очистити|Clear;Кровь|Кров|Blood;очень много|дуже багато|extreme;много|багато|lots;выключена|вимкнена|off;Тени|Тіні|Shadows;нет|ні|no;да|так|yes;Вид|Вигляд|View;обычный|звичайний|normal;лицо|обличчя|face;спина|спина|back;синий|синій|blue;чёрный|чорний|black;красный|червоний|red;зелёный|зелений|green;фиолетовый|фіолетовий|purple;бирюзовый|бірюзовий|teal;большой|великий|big;огромный|величезний|huge;гигант|гігант|giant;Синий Ужас|Синій Жах|Blue Terror;Потужный|Потужний|Mighty;Молотун|Молотун|Hammerhead;Чубчик-босс|Чубчик-бос|Tuft Boss;Удар о землю|Удар об землю|Ground slam;Рёв|Рев|Roar;Рывок|Ривок|Dash;Это ты|Це ти|That's you;Язык: русский|Мова: українська|Language: English;Привет!|Привіт!|Hi!;Хороший денёк|Гарний день|Nice day;Ты кто?|Ти хто?|Who are you?;Мой зуб чешется|Мій зуб свербить|My tooth itches;Где мой чубчик?|Де мій чубчик?|Where's my tuft?;Эй!|Гей!|Hey!;Ах ты!|Ах ти!|Why you!;Получай!|Отримуй!|Take that!;Сейчас врежу!|Зараз вріжу!|I'll hit you!;Иди сюда!|Іди сюди!|Come here!;Я жив!|Я живий!|I'm alive!;Спасибо, доктор!|Дякую, лікарю!|Thanks, doc!;Ааа!|Ааа!|Aaa!;Не надо!|Не треба!|Don't!;Спасите!|Рятуйте!|Help!;Он псих!|Він псих!|He's crazy!;Бежим!|Тікаймо!|Run!;Ай!|Ай!|Ouch!;Ой-ой!|Ой-ой!|Oh no!;Уф!|Уф!|Oof!;Больно!|Боляче!|It hurts!`
+const WORDS=`Оружие|Зброя|Weapons;Карты|Карти|Maps;Прочее|Інше|Other;Кулаки|Кулаки|Fists;Спавнер|Спавнер|Spawner;Меч|Меч|Sword;Катана|Катана|Katana;Мачете|Мачете|Machete;Нож|Ніж|Knife;Тесак|Тесак|Cleaver;Топор|Сокира|Axe;Кирка|Кирка|Pickaxe;Коса|Коса|Scythe;Копьё|Спис|Spear;Кувалда|Кувалда|Sledgehammer;Бита|Бита|Bat;Лом|Лом|Crowbar;Сковорода|Сковорода|Pan;Бензопила|Бензопила|Chainsaw;Пистолет|Пістолет|Pistol;Дробовик|Дробовик|Shotgun;Автомат|Автомат|Rifle;Крюк-кошка|Гак-кішка|Grapple;Гуляющий|Гуляка|Walker;Стоячий|Стоячий|Idle;Боец|Боєць|Brawler;С мечом|З мечем|Swordsman;С кувалдой|З кувалдою|Hammerer;С ножом|З ножем|Knifer;С пилой|З пилкою|Sawer;Дерётся с NPC|Б'ється з NPC|Fights NPCs;Мутант|Мутант|Mutant;Великан|Велетень|Giant;Мелкий|Малий|Tiny;Грапплер|Граплер|Grappler;Стать Брутом|Стати Брутом|Become Brute;Брут|Брут|Brute;бурый|бурий|brown;Стать Киркой|Стати Киркою|Become Pickman;Тату-игла|Тату-голка|Tattoo needle;Кирка-рука|Кирка-рука|Pick arm;каменный|кам'яний|stone;Арена|Арена|Arena;Лабиринт|Лабіринт|Maze;Площадка|Майданчик|Playground;Больница|Лікарня|Hospital;Небоскрёбы|Хмарочоси|Skyscrapers;Луна|Місяць|Moon;Лес|Ліс|Forest;Улица|Вулиця|Street;Подвал|Підвал|Basement;Стать монстром|Стати монстром|Become monster;Стать Грапплером|Стати Граплером|Become Grappler;Стать собой|Стати собою|Become yourself;Блок|Блок|Block;Взрыв|Вибух|Explosion;Очистить|Очистити|Clear;Кровь|Кров|Blood;очень много|дуже багато|extreme;много|багато|lots;выключена|вимкнена|off;Тени|Тіні|Shadows;нет|ні|no;да|так|yes;Вид|Вигляд|View;обычный|звичайний|normal;лицо|обличчя|face;спина|спина|back;синий|синій|blue;чёрный|чорний|black;красный|червоний|red;зелёный|зелений|green;фиолетовый|фіолетовий|purple;бирюзовый|бірюзовий|teal;большой|великий|big;огромный|величезний|huge;гигант|гігант|giant;Синий Ужас|Синій Жах|Blue Terror;Потужный|Потужний|Mighty;Молотун|Молотун|Hammerhead;Чубчик-босс|Чубчик-бос|Tuft Boss;Удар о землю|Удар об землю|Ground slam;Рёв|Рев|Roar;Рывок|Ривок|Dash;Это ты|Це ти|That's you;Язык: русский|Мова: українська|Language: English;Привет!|Привіт!|Hi!;Хороший денёк|Гарний день|Nice day;Ты кто?|Ти хто?|Who are you?;Мой зуб чешется|Мій зуб свербить|My tooth itches;Где мой чубчик?|Де мій чубчик?|Where's my tuft?;Эй!|Гей!|Hey!;Ах ты!|Ах ти!|Why you!;Получай!|Отримуй!|Take that!;Сейчас врежу!|Зараз вріжу!|I'll hit you!;Иди сюда!|Іди сюди!|Come here!;Я жив!|Я живий!|I'm alive!;Спасибо, доктор!|Дякую, лікарю!|Thanks, doc!;Ааа!|Ааа!|Aaa!;Не надо!|Не треба!|Don't!;Спасите!|Рятуйте!|Help!;Он псих!|Він псих!|He's crazy!;Бежим!|Тікаймо!|Run!;Ай!|Ай!|Ouch!;Ой-ой!|Ой-ой!|Oh no!;Уф!|Уф!|Oof!;Больно!|Боляче!|It hurts!`
   .split(';').map(w=>w.split('|')).sort((a,b)=>b[0].length-a[0].length);
 function tr(text){
   if(!lang)return text;
@@ -305,7 +307,7 @@ let di=0,si=0;
 const pools=[];
 const gore=()=>+document.getElementById('gore').value;
 function bleed(pos,n,dir=V(),power=2){
-  n*=gore()*2;
+  n*=gore()*2.4;
   if(n>25)puff(pos,n);
   for(let i=0;i<n;i++){
     const d=drop[di=(di+1)%DROPS];
@@ -537,6 +539,7 @@ const KINDS={
   rival:{name:'🤼 Дерётся с NPC',speed:1.5,scale:1,hp:1.5,rival:true},
   mutant:{name:'👾 Мутант',speed:1.4,scale:1.7,hp:4,weapon:'maul',aggro:true},
   grappler:{name:'🪝 Грапплер',speed:1.3,scale:1.3,hp:2.5,weapon:'grapple',aggro:true},
+  brute:{name:'🦍 Брут',speed:1,scale:2.2,hp:5,aggro:true},
   pick:{name:'⛏ Кирка',speed:1.5,scale:1.2,hp:2.5,weapon:'pickarm',aggro:true,legs:true},
   giant:{name:'👹 Великан',speed:.8,scale:1.8,hp:3,aggro:true},
   tiny:{name:'🐭 Мелкий',speed:2.4,scale:.6,hp:.6},
@@ -554,6 +557,28 @@ function beep(freq,dur,type='square',vol=.05,when=0){
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
   o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+dur);
 }
+let noiseBuf=null;
+function noise(freq,dur,vol=.2,when=0,type='lowpass'){
+  if(!audio)return;
+  if(!noiseBuf){noiseBuf=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain(),t=audio.currentTime+when;
+  src.buffer=noiseBuf;f.type=type;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(Math.max(40,freq*.25),t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  src.connect(f);f.connect(g);g.connect(audio.destination);src.start(t,Math.random()*.4);src.stop(t+dur);
+}
+const sndSquish=(v=.25)=>{noise(900,.18,v);noise(350,.3,v*.8,.04)};
+const sndCrack=()=>{noise(3500,.05,.35,0,'highpass');noise(2500,.04,.3,.05,'highpass');noise(500,.2,.3,.02)};
+const sndSplat=()=>{sndCrack();noise(1800,.6,.45);beep(50,.5,'sine',.4);for(let i=0;i<6;i++)noise(700,.1,.12,.15+Math.random()*.5)};
+let ambT=0,heartT=0,stepT=0;
+function ambience(dt){
+  ambT-=dt;heartT-=dt;stepT-=dt;
+  if(ambT<0){ambT=3+Math.random()*4;
+    if(mapId==='backrooms'||mapId==='hospital')beep(100,2.5,'sawtooth',.012);
+    else if(mapId==='forest'||mapId==='playground'){beep(1800+Math.random()*900,.09,'sine',.02);beep(2200,.07,'sine',.018,.14)}
+    else noise(300,2.5,.035)}
+  if(hp<maxHp()*.35&&deadT<=0&&heartT<0){heartT=.8;beep(55,.12,'sine',.4);beep(48,.14,'sine',.35,.18)}
+  if(onGround&&stepT<0){const p=hands.find(h=>h.side==='left')?.pad;if(Math.hypot(p?.axes[2]||0,p?.axes[3]||0)>.3){stepT=.34;noise(220*(monster?.6:1),.12,monster?.3:.12)}}
+}
 function say(d,kind){
   if(d.dead||d.quiet>0)return;d.quiet=1.6;
   const text=tr(pick(LINES[kind]));
@@ -569,7 +594,7 @@ function say(d,kind){
 }
 /* лицо: злость и страх */
 function setMood(d,mood){
-  if(d.mood===mood||d.kind==='mutant'||d.kind==='grappler'||d.kind==='pick')return;d.mood=mood;
+  if(d.mood===mood||['mutant','grappler','pick','brute'].includes(d.kind))return;d.mood=mood;
   const f=d.face;if(!f)return;d.headGroup.remove(f);d.face=null;addFace(d,mood);
 }
 function addFace(d,mood){
@@ -593,14 +618,16 @@ function spawnDummy(pos,kind='walker'){
     d.parts.push({name,m:obj,hp:hp*k.hp*1.8,max:hp*k.hp*1.8,cool:0,r:r*k.scale,half,off:false,wounds:0,side,y,x});
   };
   part('torso',bake(makeTorso(),'torso'),0,.72,9,.27,.22);
-  d.headGroup=kind==='pick'?makeRockHead():kind==='mutant'?makeMutantHead():kind==='grappler'?makeGrapplerHead():makeHead();bake(d.headGroup,kind==='mutant'||kind==='grappler'||kind==='pick'?kind+MONSTER:'head');if(kind!=='mutant'&&kind!=='grappler'&&kind!=='pick')addFace(d,'calm');part('head',d.headGroup,0,1.34,3,.25,0);
+  d.headGroup=kind==='brute'?makeBruteHead():kind==='pick'?makeRockHead():kind==='mutant'?makeMutantHead():kind==='grappler'?makeGrapplerHead():makeHead();bake(d.headGroup,['mutant','grappler','pick','brute'].includes(kind)?kind+MONSTER:'head');if(!['mutant','grappler','pick','brute'].includes(kind))addFace(d,'calm');part('head',d.headGroup,0,1.34,3,.25,0);
   for(const s of [-1,1]){
     const arm=bake(makeArm(s),'arm'+s);
     if(s===1&&k.weapon){const w=bake(weaponModel(k.weapon));w.position.set(.2,-.5,.05);arm.add(w)}
     part('arm',arm,s*.43,.55,3,.09,.4,s);
   }
   if(k.legs){for(const x of [-.14,.14]){const leg=new THREE.Group();taper(leg,0x4a4440,V(x,.78,0),V(x*1.1,.42,.06),.11,.08);taper(leg,0x4a4440,V(x*1.1,.42,.06),V(x*1.1,.07,0),.08,.07);add3(leg,bx(.17,.11,.29),0x26221f,x*1.1,.055,.05);g.add(bake(leg))}
-    d.parts.forEach(p=>{if(p.name!=='head')p.m.traverse(o=>{if(o.material===lm(BLUE))o.material=lm(0x4a4440,.95)})})}
+    d.parts.forEach(p=>{if(p.name!=='head')p.m.traverse(o=>{if(o.material===lm(BLUE))o.material=lm(0x4a4440,.95)})});
+    d.parts[0].m.add(rockSpikes())}
+  if(kind==='brute')d.parts.forEach(p=>{if(p.name!=='head')p.m.traverse(o=>{if(o.material===lm(BLUE))o.material=lm(0x3a1c10,.6)});if(p.name==='arm')p.m.scale.set(1.5,1.1,1.5);if(p.name==='torso')p.m.scale.set(1.3,1,1.2)});
   if(kind==='mutant')d.parts.forEach(p=>{if(p.name!=='head')p.m.traverse(o=>{if(o.material===lm(BLUE))o.material=lm(MONSTER,.45)})});
   d.blob=new THREE.Mesh(blobGeo,blobMat);d.blob.rotation.x=-Math.PI/2;d.blob.scale.setScalar(g.scale.x);scene.add(d.blob);
   dummies.push(d);return d;
@@ -609,12 +636,52 @@ function removeDummy(d){
   hands.forEach(h=>{if(h.grab?.d===d)h.grab=null});
   scene.remove(d.g);scene.remove(d.blob);const i=dummies.indexOf(d);if(i>=0)dummies.splice(i,1);
 }
+function meat(){ /* кусок мяса со свисающими сосудами и костью */
+  const g=new THREE.Group();
+  if(baked.meat)return bake(g,'meat');
+  add3(g,smallGeo,FLESH,0,0,0,.1).scale.set(2,1.1,1.7);
+  for(let i=0;i<7;i++){const a=i*.9,m=add3(g,smallGeo,i%2?0x5a0308:0xa8141c,Math.cos(a)*.055,.015*(i%3),Math.sin(a)*.05,.08);m.scale.setScalar(.6+(i%3)*.2)}
+  add3(g,cap(.022,.07),BONE,0,.04,0,.35);
+  for(let i=0;i<9;i++){const a=i*.7,r=.035+(i%3)*.018,p0=V(Math.cos(a)*r,0,Math.sin(a)*r),p1=V(Math.cos(a)*r*2.2,-.05-(i%4)*.02,Math.sin(a)*r*2.2),p2=p1.clone().add(V(rnd(.03),-.05-(i%3)*.03,rnd(.03)));
+    taper(g,i%3?0x9a0610:0x4a1050,p0,p1,.009,.007);taper(g,i%3?0x9a0610:0x4a1050,p1,p2,.007,.004)}
+  return bake(g,'meat');
+}
 function stump(parent,x,y,z){
   if(!gore())return;
-  const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
-  add3(g,smallGeo,FLESH,0,0,0,.1).scale.set(1.9,1,1.6);
-  add3(g,cap(.022,.07),BONE,0,.035,0,.35);
+  const g=meat();g.position.set(x,y,z);parent.add(g);
   (parent.userData.stumps||(parent.userData.stumps=[])).push(g);
+}
+function stumpOn(obj,part){ /* мясо на оторванном конце */
+  if(!gore()||part.name==='torso')return;
+  const g=meat();g.position.set(part.name==='arm'?-part.side*.19:0,part.name==='arm'?.5:-.19,0);g.rotation.z=part.name==='arm'?0:Math.PI;obj.add(g);
+}
+/* рваная дыра с мясом и торчащими сосудами */
+function fleshHole(part,point){
+  if(!gore()||(part.holes=(part.holes||0)+1)>7)return;
+  const c=part.m.getWorldPosition(V()),out=point.clone().sub(c);if(out.lengthSq()<.001)out.set(rnd(1),rnd(1),rnd(1));out.normalize();
+  const g=new THREE.Group();
+  if(!baked.hole){
+    add3(g,new THREE.CircleGeometry(.07,14),0x0a0000,0,0,.012,1);
+    add3(g,new THREE.TorusGeometry(.072,.022,8,16),FLESH,0,0,.008,.08);
+    for(let i=0;i<9;i++){const a=i*.72;add3(g,smallGeo,i%2?0x6a040a:0xb0202a,Math.cos(a)*.07,Math.sin(a)*.07,.02,.08).scale.setScalar(.45+(i%3)*.15)}
+    for(let i=0;i<7;i++){const a=i*.95,p0=V(Math.cos(a)*.03,Math.sin(a)*.03,0),p1=V(Math.cos(a)*.07,Math.sin(a)*.06-.02,.07),p2=V(Math.cos(a)*.085,Math.sin(a)*.04-.11,.08);
+      taper(g,i%3?0x9a0610:0x4a1050,p0,p1,.008,.006);taper(g,i%3?0x9a0610:0x4a1050,p1,p2,.006,.003)}
+  }
+  bake(g,'hole');
+  g.position.copy(c).addScaledVector(out,part.r*(part.name==='arm'?.7:.93));g.quaternion.setFromUnitVectors(V(0,0,1),out);
+  scene.add(g);part.m.attach(g);bleed(point,50,out,2);sndSquish(.4);
+}
+/* разлетается на много мелких кусков */
+function popAll(d){
+  if(!dummies.includes(d))return;
+  const p=d.parts[0].m.getWorldPosition(V());
+  d.parts.forEach(q=>{if(!q.off){q.off=true;q.m.parent?.remove(q.m)}});
+  if(gore()){
+    for(let i=0;i<45;i++){const o=organ('chunk');o.scale.setScalar(.35+Math.random()*.8);addGib(o,p.clone().add(V(rnd(.2),rnd(.5),rnd(.2))),V(rnd(5),1+Math.random()*5,rnd(5)),.7,.03)}
+    for(const o of ['brain','eye','eye','heart','liver','lung','kidney','rib','rib','spine','skull','skull'])fling(o,p,V(),4);
+    spawnGuts(p,V(),16);
+  }
+  bleed(p,600,V(0,3,0),5);splatter(p,8);sndSplat();addPool(p.x,p.z);removeDummy(d);witness(p);
 }
 const smallMap=()=>mapId==='moon'||mapId==='tower';
 /* кто видел убийство, тот пугается */
@@ -637,11 +704,11 @@ function detach(part,dir){
   scene.attach(part.m);
   const g=addGib(part.m,null,dir.clone().multiplyScalar(.6).add(V(rnd(1.5),1+Math.random()*1.5,rnd(1.5))),2,part.name==='torso'?.25:.12);
   g.breakable=part.name!=='torso';g.part=part;
-  bleed(p,70,dir,3);return g;
+  bleed(p,70,dir,3);sndCrack();sndSquish(.35);stumpOn(g.m,part);return g;
 }
 function burstHead(part,dir){
   if(part.off)return;part.off=true;
-  const p=part.m.getWorldPosition(V());part.m.parent.remove(part.m);
+  const p=part.m.getWorldPosition(V());part.m.parent.remove(part.m);sndSplat();
   fling('brain',p,dir,2);
   for(let i=0;i<2;i++)fling('eye',p,dir);
   for(let i=0;i<5;i++)fling('skull',p,dir,3);
@@ -663,7 +730,7 @@ function burstTorso(d,part,dir){
     for(let i=0;i<5;i++)fling('spine',p,dir,2);
     for(let i=0;i<12;i++)fling('chunk',p,dir,3.5);
   }
-  bleed(p,280,dir,4.5);splatter(p,5);addPool(p.x,p.z);removeDummy(d);witness(p);
+  bleed(p,280,dir,4.5);sndSplat();splatter(p,5);addPool(p.x,p.z);removeDummy(d);witness(p);
 }
 /* разрыв тела пополам двумя руками */
 function halfTorso(top){
@@ -709,7 +776,7 @@ function hit(d,part,dmg,dir,push=1,blunt=true,point=null,byPlayer=true){
   if(part.off||!dummies.includes(d))return;
   part.hp-=dmg;part.cool=.25;
   const c=part.m.getWorldPosition(V()), p=point||c;
-  bleed(p,30,dir,2);splatter(p,1);beep(90+Math.random()*60,.09,'triangle',.2);
+  bleed(p,30,dir,2);splatter(p,1);sndSquish();beep(90+Math.random()*60,.09,'triangle',.2);
   wound(d,part,p,c,!blunt);
   d.g.position.addScaledVector(V(dir.x,0,dir.z).clampLength(0,8),.015*push);
   if(!d.dead){
@@ -1024,7 +1091,7 @@ const WEAPONS={
   needle:{name:'✒ Тату-игла',len:.32,dmg:0,min:99,push:0},
   pickarm:{name:'⛏ Кирка-рука',len:.85,dmg:6,min:1.3,push:3},
   maul:{name:'👹 Рука-кувалда',len:1.05,dmg:999,min:1.2,push:14,blunt:true},
-  grapple:{name:'🪝 Крюк-кошка',len:0,dmg:0,min:99,push:0},
+  grapple:{name:'🪝 Крюк-кошка',len:.45,dmg:4,min:1.3,push:3},
   chainsaw:{name:'🪚 Бензопила',len:.75,dmg:1,min:0,push:.2,saw:true},
   pistol:{name:'🔫 Пистолет',len:0,dmg:2,min:99,push:2,shots:1,spread:0,rate:.18},
   shotgun:{name:'💥 Дробовик',len:0,dmg:2,min:99,push:5,shots:7,spread:.07,rate:.7},
@@ -1032,22 +1099,45 @@ const WEAPONS={
 };
 
 /* ---------- руки и тело игрока ---------- */
+function makeFingerHand(){
+  const g=new THREE.Group(), fingers=[];
+  add3(g,sph(.065),BLUE).scale.set(1.05,.6,1);
+  const finger=(x,z,yaw,len,r)=>{
+    const base=new THREE.Group();base.position.set(x,0,z);base.rotation.y=yaw;g.add(base);
+    const a=new THREE.Group();base.add(a);taper(a,BLUE,V(0,0,0),V(0,0,-len),r,r*.85);
+    const b=new THREE.Group();b.position.z=-len;a.add(b);taper(b,BLUE,V(0,0,0),V(0,0,-len*.85),r*.85,r*.65);
+    fingers.push([a,b]);
+  };
+  for(let i=0;i<3;i++)finger(-.043+i*.043,-.04,(1-i)*.14,.072,.022);
+  finger(.045,.01,-.9,.055,.025);
+  g.userData.fingers=fingers;return g;
+}
+function poseHand(h){
+  const b=h.pad.buttons, base=isBrute()?.55:0;
+  const trigger=Math.max(base,b[0]?.value||(b[0]?.pressed?1:0)), grip=Math.max(base,b[1]?.value||(b[1]?.pressed?1:0));
+  const thumb=b[3]?.touched||b[4]?.touched||b[5]?.touched?.9:Math.max(base,.1);
+  /* в левой руке указательный со стороны большого пальца */
+  const order=h.side==='left'?[grip,grip,trigger,thumb]:[trigger,grip,grip,thumb];
+  h.ball.userData.fingers.forEach(([x,y],i)=>{x.rotation.x=-order[i]*(i===3?.6:1.35);y.rotation.x=-order[i]*(i===3?.8:1.5)});
+  const tb=h.ball.userData.fingers[3][0].parent, side=h.side==='left'?1:-1;tb.position.x=.045*side;tb.rotation.y=-.9*side;
+  h.pointing=trigger<.3&&grip>.6;
+}
 const playerTorso=makeTorso();playerTorso.scale.set(.78,.82,.7);scene.add(playerTorso);
 const hands=[0,1].map(i=>{
   const grip=renderer.xr.getControllerGrip(i), ray=renderer.xr.getController(i);
   rig.add(grip,ray);
-  const ball=makeHand();scene.add(ball);
+  const ball=makeFingerHand();scene.add(ball);
   const arm=add3(scene,new THREE.CylinderGeometry(.045,.075,1,14),BLUE);
   const laser=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(),V(0,0,-3)]),new THREE.LineBasicMaterial({color:0x66ffee}));
   laser.visible=false;ray.add(laser);
   const h={grip,ray,ball,arm,laser,side:null,pad:null,anchor:null,normal:null,prev:null,last:null,tip:null,
-    vel:V(),hook:null,ink:null,pickAt:null,btn:[],turned:false,weapon:'fist',model:null,item:'walker',cd:0,grab:null,buzz:0};
+    vel:V(),pointing:false,hook:null,ink:null,pickAt:null,btn:[],turned:false,weapon:'fist',model:null,item:'walker',cd:0,grab:null,buzz:0};
   ray.addEventListener('connected',e=>{h.side=e.data.handedness;h.pad=e.data.gamepad;if(h.side==='right')equip(h,'spawner')});
   ray.addEventListener('disconnected',()=>{release(h);h.pad=null;h.side=null;h.anchor=null;h.prev=null});
   return h;
 });
 function equip(h,id){
-  if(monster&&h.side==='right')id=formWeapon();
+  if(monster&&h.side==='right'&&id!=='fist')id=formWeapon();
   else if(!monster&&(id==='maul'||id==='pickarm'))id='fist';
   if(h.model)h.ray.remove(h.model);
   h.weapon=id;h.model=id==='fist'?null:weaponModel(id);
@@ -1057,15 +1147,16 @@ const buzz=(h,a,ms)=>h.pad?.hapticActuators?.[0]?.pulse(a,ms);
 
 /* ---------- монстр ---------- */
 let MONSTER=0x070b48;
-const COLORS=[['синий',0x070b48],['чёрный',0x0c0c10],['красный',0x4a0606],['зелёный',0x0c3a12],['фиолетовый',0x2a0a48],['бирюзовый',0x06383a],['каменный',0x4a4440]];
+const COLORS=[['синий',0x070b48],['чёрный',0x0c0c10],['красный',0x4a0606],['зелёный',0x0c3a12],['фиолетовый',0x2a0a48],['бирюзовый',0x06383a],['каменный',0x4a4440],['бурый',0x3a1c10]];
 const SIZES=[['большой',1.4],['огромный',1.75],['гигант',2.3]];
 const NAMES=['Мутант','Синий Ужас','Потужный','Молотун','Чубчик-босс'];
 let colorI=0,sizeI=1,nameI=0,form='mutant';
-const formWeapon=()=>form==='grappler'?'grapple':form==='pick'?'pickarm':'maul';
+const formWeapon=()=>form==='grappler'?'grapple':form==='pick'?'pickarm':form==='brute'?'fist':'maul';
+const isBrute=()=>monster&&form==='brute';
 const isPick=()=>monster&&form==='pick';
-let legL=1.35,onGround=false;
-const formHead=()=>form==='grappler'?makeGrapplerHead():form==='pick'?makeRockHead():makeMutantHead();
-function setForm(f){if(monster)setMonster(false);form=f;colorI=f==='grappler'?5:f==='pick'?6:0;MONSTER=COLORS[colorI][1];setMonster(true)}
+let legL=1.7,onGround=false;
+const formHead=()=>form==='brute'?makeBruteHead():form==='grappler'?makeGrapplerHead():form==='pick'?makeRockHead():makeMutantHead();
+function setForm(f){if(monster)setMonster(false);form=f;colorI=f==='grappler'?5:f==='pick'?6:f==='brute'?7:0;MONSTER=COLORS[colorI][1];setMonster(true)}
 const horns=new THREE.Group();playerTorso.add(horns);horns.visible=false;
 /* мутант из синего челика: шипы цвета чубчика и светящиеся трещины */
 for(let i=0;i<6;i++){const x=(i-2.5)*.11;add3(horns,new THREE.ConeGeometry(.045,.3-Math.abs(x)*.4,7),NAVY,x,.45-Math.abs(x)*.35,-.04).rotation.z=-x*1.8}
@@ -1085,15 +1176,38 @@ function makeGrapplerHead(){ /* временный дизайн */
   return g;
 }
 function makeRockHead(){
-  const g=new THREE.Group(), stone=0x4a4440;
-  add3(g,lumpy(.22,.2,5),stone,0,-.02,0,.95).scale.set(1.1,.9,1);
-  add3(g,new THREE.SphereGeometry(.245,18,8,0,Math.PI*2,0,Math.PI*.4),0xd8a018,0,.04,0,.35);
-  add3(g,new THREE.CylinderGeometry(.27,.27,.025,18),0xd8a018,0,.115,0,.35);
-  add3(g,new THREE.CylinderGeometry(.055,.055,.06,12),0x55585e,0,.18,.23,.3).rotation.x=Math.PI/2;
-  const lamp=new THREE.Mesh(sph(.042),new THREE.MeshBasicMaterial({color:0xfff6c0}));lamp.position.set(0,.18,.265);g.add(lamp);
-  for(const x of [-.085,.085]){const e=new THREE.Mesh(bx(.085,.022,.02),new THREE.MeshBasicMaterial({color:0xffa010}));e.position.set(x,.01,.228);e.rotation.z=x*1.5;g.add(e)}
-  add3(g,bx(.2,.05,.06),0x26221f,0,-.12,.19,.9);
-  for(const [x,y] of [[-.2,-.05],[.21,-.1],[.17,-.16]])add3(g,new THREE.ConeGeometry(.04,.16,5),0x38c8d8,x,y,.02,.15).rotation.z=-x*6;
+  const g=new THREE.Group(), stone=0x4a4440, bone=0x2a2420;
+  add3(g,lumpy(.23,.28,6),stone,0,.02,0,.95).scale.set(1.15,.9,1);
+  add3(g,bx(.34,.07,.1),bone,0,.09,.2,.9).rotation.x=.3;           /* нависший лоб */
+  for(const x of [-.09,.09]){const e=new THREE.Mesh(sph(.038),new THREE.MeshBasicMaterial({color:0xff6a00}));e.position.set(x,.025,.215);e.scale.set(1.5,.6,.5);g.add(e)}
+  add3(g,sph(.13),0x120400,0,-.1,.14,1).scale.set(1.25,.8,.8);      /* пасть */
+  add3(g,lumpy(.14,.25,7),stone,0,-.21,.12,.95).scale.set(1.3,.45,1);/* нижняя челюсть */
+  for(let i=0;i<5;i++){const x=-.12+i*.06,big=i===0||i===4;
+    add3(g,new THREE.ConeGeometry(.022,big?.13:.06,6),0xb8a888,x,-.055,.25).rotation.z=Math.PI;
+    add3(g,new THREE.ConeGeometry(.022,big?.15:.065,6),0xb8a888,x+.01,-.15,.255)}
+  for(const s of [-1,1])for(const [x,y,z,l,rz] of [[.2,.18,0,.36,-.7],[.31,.29,-.02,.22,.1],[.22,-.02,-.08,.2,-1.5]])
+    add3(g,new THREE.ConeGeometry(.055,l,6),bone,s*x,y,z,.7).rotation.z=s*rz;
+  for(let i=0;i<5;i++)add3(g,new THREE.ConeGeometry(.045,.22-i*.02,5),0xff5a10,0,.27-i*.05,-.06-i*.055,.2).rotation.x=-.4-i*.3;
+  return g;
+}
+function rockSpikes(){ /* шипы и раскалённые трещины на теле */
+  const g=new THREE.Group();
+  for(let i=0;i<5;i++)for(const x of [-.14,.14])add3(g,new THREE.ConeGeometry(.05,.24-i*.025,6),0x2a2420,x*(1-i*.12),.34-i*.13,-.22,.8).rotation.x=-1.3;
+  for(const s of [-1,1])for(let i=0;i<3;i++)add3(g,new THREE.ConeGeometry(.06,.3,6),0x2a2420,s*(.24+i*.05),.42-i*.06,-.02,.8).rotation.z=-s*(.4+i*.4);
+  const glow=lm(0xff5a10,.3);
+  for(const [x,y,l,r] of [[-.08,.12,.2,.6],[.07,-.02,.24,-.8],[-.06,-.18,.16,-.3]]){const m=new THREE.Mesh(bx(.018,l,.03),glow);m.position.set(x,y,.21);m.rotation.z=r;g.add(m)}
+  return bake(g);
+}
+function makeBruteHead(){
+  const g=new THREE.Group(), skin=0x3a1c10;
+  add3(g,lumpy(.19,.12,4),skin,0,-.03,0,.6).scale.set(1.15,.85,1);
+  add3(g,bx(.3,.08,.12),0x24100a,0,.05,.15,.7);
+  for(const x of [-.07,.07]){const e=new THREE.Mesh(sph(.022),new THREE.MeshBasicMaterial({color:0xfff0a0}));e.position.set(x,-.005,.19);g.add(e)}
+  add3(g,sph(.15),skin,0,-.15,.07,.6).scale.set(1.35,.65,1.1);
+  add3(g,bx(.2,.035,.03),0x100300,0,-.115,.225,1);
+  for(const s of [-1,1]){add3(g,new THREE.ConeGeometry(.028,.13,6),0xd8cfc0,s*.11,-.09,.23);
+    add3(g,new THREE.CylinderGeometry(.04,.04,.07,10),0x66686e,s*.23,-.04,0,.3).rotation.z=Math.PI/2}
+  for(let i=0;i<4;i++)add3(g,bx(.014,.1-i*.012,.02),0x8a1010,-.09+i*.035,.1,.17-i*.008).rotation.z=.5;
   return g;
 }
 function makeMutantHead(){
@@ -1109,16 +1223,20 @@ function makeMutantHead(){
   for(let i=0;i<7;i++){const t=add3(g,new THREE.ConeGeometry(.035,.34-Math.abs(i-2)*.035,7),NAVY,-.09+i*.033,.34-Math.abs(i-2)*.022,-.02);t.rotation.z=.15-i*.16}
   return g;
 }
+let spikes=null;
 function paint(obj,color){obj.traverse(o=>{if(o.isMesh&&o.material!==smearMat){o.userData.skin=o.userData.skin||o.material;o.material=color?lm(color,.45):o.userData.skin}})}
 function setMonster(on){
   if(monster===on)return;
   const before=headWorld();
-  monster=on;PS=on?SIZES[sizeI][1]*(form==='grappler'?.8:form==='pick'?.75:1):1;rig.scale.setScalar(PS);
+  monster=on;PS=on?SIZES[sizeI][1]*(form==='grappler'?.8:form==='pick'?.75:form==='brute'?1.4:1):1;rig.scale.setScalar(PS);
   rig.position.add(before.sub(headWorld()).setY(0));
-  horns.visible=false;paint(playerTorso,on?MONSTER:null);horns.visible=on;
+  horns.visible=false;paint(playerTorso,on?MONSTER:null);horns.visible=on&&form==='mutant';
+  if(spikes){playerTorso.remove(spikes);spikes=null}
+  if(on&&form==='pick'){spikes=rockSpikes();playerTorso.add(spikes);rig.position.y+=.8*PS;vel.set(0,0,0)}
   playerTorso.scale.set(.78,.82,.7).multiplyScalar(PS*(on?1.15:1));
+  if(on&&form==='brute'){playerTorso.scale.x*=1.35;playerTorso.scale.z*=1.25}
   rebuildDouble();
-  hands.forEach(h=>{paint(h.ball,on?MONSTER:null);h.arm.material=lm(on?MONSTER:BLUE);h.ball.scale.setScalar(PS);h.anchor=null;h.prev=null;h.tip=null;release(h);
+  hands.forEach(h=>{paint(h.ball,on?MONSTER:null);h.arm.material=lm(on?MONSTER:BLUE);h.ball.scale.setScalar(PS*(on&&form==='brute'?1.7:1));h.anchor=null;h.prev=null;h.tip=null;release(h);
     if(h.side==='right')equip(h,on?formWeapon():'spawner')});
   hp=maxHp();beep(on?45:200,.8,'sawtooth',.3);
   if(on)dummies.forEach(d=>{if(!d.k.aggro){d.fear=smallMap()?4:9;d.wasScared=true;setMood(d,'scared')}});
@@ -1145,7 +1263,7 @@ function rebuildDouble(){
     if(monster)hand.traverse(o=>{if(o.isMesh)o.material=lm(MONSTER,.45)});
     const maul=weaponModel(formWeapon());maul.visible=false;return {arm,hand,maul};
   });
-  const tag=nameTag(monster?(form==='grappler'?'Грапплер':form==='pick'?'Кирка':NAMES[nameI]):'Это ты');
+  const tag=nameTag(monster?(form==='grappler'?'Грапплер':form==='pick'?'Кирка':form==='brute'?'Брут':NAMES[nameI]):'Это ты');
   const all=[head,torso,tag,...limbs.flatMap(l=>[l.arm,l.hand,l.maul])];
   scene.add(...all);double={head,torso,limbs,tag,all};
 }
@@ -1209,11 +1327,12 @@ function abilities(dt){
 const legParts=Array.from({length:6},(_,i)=>{const m=new THREE.Mesh(i<4?new THREE.CylinderGeometry(.065,.08,1,10):bx(.14,.1,.25),lm(i<4?0x4a4440:0x26221f,.95));m.visible=false;scene.add(m);return m});
 function updateLegs(head,back,facing){
   const on=isPick();legParts.forEach(m=>m.visible=on);if(!on)return;
+  playerTorso.position.y=head.y-.45*PS;playerTorso.scale.set(.78*PS,.66*PS,.7*PS);
   const fwd=V(-Math.sin(facing),0,-Math.cos(facing)), right=V(-fwd.z,0,fwd.x);
   [-1,1].forEach((side,i)=>{
-    const hip=head.clone().add(back).add(right.clone().multiplyScalar(side*.13*PS));hip.y-=Math.min(.75,legL-.25)*PS;
+    const hip=head.clone().add(back).add(right.clone().multiplyScalar(side*.13*PS));hip.y-=Math.min(.82,legL-.35)*PS;
     const foot=hip.clone();foot.y=head.y-(legL-.05)*PS;
-    const knee=hip.clone().lerp(foot,.5).addScaledVector(fwd,Math.max(.04,(1.4-legL)*.35)*PS);
+    const knee=hip.clone().lerp(foot,.5).addScaledVector(fwd,Math.max(.07,(1.75-legL)*.4)*PS);
     for(const [m,a,b] of [[legParts[i*2],hip,knee],[legParts[i*2+1],knee,foot]]){stretchMesh(m,a,b,1);m.scale.x=m.scale.z=PS}
     legParts[4+i].position.copy(foot).addScaledVector(fwd,.05*PS);legParts[4+i].rotation.y=facing;legParts[4+i].scale.setScalar(PS);
   });
@@ -1230,14 +1349,17 @@ const hud=new THREE.Mesh(new THREE.PlaneGeometry(.16,.025),new THREE.MeshBasicMa
 hud.renderOrder=8;scene.add(hud);let hudShown=-1;
 function hurt(n,d){
   if(deadT>0)return;
+  if(gore()){const w=meat();w.scale.setScalar(.45);w.position.set(rnd(.2),rnd(.25),-.22-Math.random()*.03);w.rotation.x=-Math.PI/2;playerTorso.add(w);(playerTorso.userData.cuts||(playerTorso.userData.cuts=[])).push(w);
+    if(playerTorso.userData.cuts.length>6)playerTorso.remove(playerTorso.userData.cuts.shift());sndSquish(.35)}
   hp-=n;flashT=.4;hands.forEach(h=>buzz(h,1,150));beep(70,.2,'sawtooth',.2);
   const away=headWorld().sub(d.g.position).setY(0).normalize();vel.addScaledVector(away,2.5);vel.y+=1;
   hands.forEach(h=>h.anchor=null);
   if(hp<=0){deadT=2;hands.forEach(release)}
 }
+function healBody(){(playerTorso.userData.cuts||[]).splice(0).forEach(w=>playerTorso.remove(w))}
 function status(dt){
   flashT=Math.max(0,flashT-dt);
-  if(deadT>0){deadT-=dt;if(deadT<=0){hp=maxHp();rig.position.set(0,0,0);vel.set(0,0,0);safe.set(0,0,0);dummies.forEach(d=>d.anger=0)}}
+  if(deadT>0){deadT-=dt;if(deadT<=0){hp=maxHp();healBody();rig.position.set(0,0,0);vel.set(0,0,0);safe.set(0,0,0);dummies.forEach(d=>d.anger=0)}}
   else hp=Math.min(maxHp(),hp+dt*3);
   veil.position.copy(camera.position);veil.material.opacity=deadT>0?.92:flashT;veil.visible=veil.material.opacity>0;
   hud.visible=!!hands[0].pad;
@@ -1302,7 +1424,7 @@ function move(dt){
       const steps=Math.min(30,Math.ceil(h.prev.distanceTo(target)/.04)||1);
       for(let i=1;i<=steps;i++){
         const p=h.prev.clone().lerp(target,i/steps), n=collide(p,.09*PS);
-        if(n){h.anchor=p;h.normal=n;buzz(h,.3,30);break}
+        if(n){h.anchor=p;h.normal=n;buzz(h,.3,30);noise(monster?180:600,.08,monster?.22:.07);break}
       }
     }
     if(h.anchor){corr.add(h.anchor.clone().sub(target));count++}
@@ -1366,7 +1488,7 @@ function cancelStretch(g){
 }
 function release(h){
   const g=h.grab;h.grab=null;
-  cancelStretch(g);
+  cancelStretch(g);unbulge(g);
   if(g?.gib){g.gib.held=false;if(sew(g.gib))return}
   if(g?.part?.name==='torso'&&!g.part.off&&opTable&&dummies.includes(g.d)&&g.part.m.getWorldPosition(V()).distanceTo(opTable)<1.8)layDown(g.d);
   if(g?.gib){g.gib.held=false;g.gib.v.copy(h.vel).multiplyScalar(1.5).clampLength(0,15)}
@@ -1374,6 +1496,25 @@ function release(h){
   hands.forEach(o=>{if(o.grab?.halfOf===g?.d&&g?.d){o.grab=null}});
 }
 const RIP=1.1, PULL=.95;
+function bulge(d){ /* глаза вылезают, рот открывается */
+  const g=new THREE.Group(), eyes=[];
+  for(const x of [-.095,.1]){const e=new THREE.Group();e.position.set(x,.055,.23);add3(e,sph(.07),0xf2e8e0,0,0,0,.1);add3(e,sph(.02),0x050505,0,0,.068,.05);
+    for(let i=0;i<4;i++)taper(e,0xb00810,V(Math.cos(i*1.6)*.064,Math.sin(i*1.6)*.064,.02),V(Math.cos(i*1.6)*.025,Math.sin(i*1.6)*.025,.064),.004,.002);g.add(e);eyes.push(e)}
+  const mouth=add3(g,sph(.08),0x1a0004,.01,-.095,.2,1);
+  d.headGroup.add(g);return {g,eyes,mouth};
+}
+function squeeze(h,g,dt){
+  const d=g.d;
+  if(!g.bulge&&!d.parts.find(q=>q.name==='head').off)g.bulge=bulge(d);
+  g.t=(g.t||0)+dt;const k=Math.min(1,g.t/2.2);
+  if(g.bulge){g.bulge.eyes.forEach(e=>e.scale.setScalar(.9+k*.9));g.bulge.mouth.scale.set(1,.4+k*1.5,.5)}
+  d.g.position.x+=rnd(.025*k);d.g.position.z+=rnd(.025*k);
+  buzz(h,.2+k*.8,30);
+  if(Math.random()<dt*(3+k*9)){noise(400+k*900,.12,.1+k*.2);const p=d.headGroup.getWorldPosition(V());bleed(p,2+k*14,V(),.5+k*2)}
+  if(Math.random()<dt*2){d.quiet=0;say(d,'pain')}
+  if(k>=1){unbulge(g);h.grab=null;popAll(d);buzz(h,1,350)}
+}
+function unbulge(g){if(g?.bulge){g.bulge.g.parent?.remove(g.bulge.g);g.bulge=null}if(g)g.t=0}
 function updateGrabs(dt){
   for(const h of hands){
     const g=h.grab;if(!g)continue;
@@ -1400,6 +1541,11 @@ function updateGrabs(dt){
       d.held=1;
       if(!d.dead){d.anger=10;if(Math.random()<dt)say(d,'scared')}
       const c=part.m.getWorldPosition(V());
+      if(isBrute()){ /* Брут держит целиком и сжимает курком */
+        const step=at.clone().add(V(0,-.85*d.g.scale.y,0)).sub(d.g.position);d.g.position.add(step);d.vy=0;
+        if(h.pad.buttons[0]?.pressed)squeeze(h,g,dt);else unbulge(g);
+        h.pull=false;continue;
+      }
       if(part.name==='torso'){
         const other=hands.find(o=>o!==h&&(o.grab?.d===d&&o.grab.part===part||o.grab?.halfOf===d));
         if(other){
@@ -1472,8 +1618,8 @@ function shoot(h){
 function attacks(dt){
   const head=headWorld(), look=forward(camera), facing=Math.atan2(-look.x,-look.z);
   const back=V(Math.sin(facing),0,Math.cos(facing)).multiplyScalar(.12);
-  updateLegs(head,back,facing);
   playerTorso.position.copy(head).add(back).add(V(0,-.55*PS,0));playerTorso.rotation.y=facing;
+  updateLegs(head,back,facing);
   for(const h of hands){
     h.ball.visible=h.arm.visible=!!h.pad;
     if(!h.pad)continue;
@@ -1481,7 +1627,7 @@ function attacks(dt){
     h.ball.position.copy(shown);h.ball.quaternion.copy(h.ray.getWorldQuaternion(new THREE.Quaternion()));
     const shoulder=head.clone().add(back).add(V((h.side==='left'?-1:1)*.24,-.3,0).multiplyScalar(PS).applyAxisAngle(UP,facing));
     const span=shown.clone().sub(shoulder), len=span.length()||.01;
-    h.arm.position.copy(shoulder).addScaledVector(span,.5);h.arm.scale.set(PS,len,PS);
+    h.arm.position.copy(shoulder).addScaledVector(span,.5);h.arm.scale.set(PS*(isBrute()?1.9:1),len,PS*(isBrute()?1.9:1));
     h.arm.quaternion.setFromUnitVectors(UP,span.divideScalar(len));
     /* оружие сидит на кончике удлинённой руки */
     if(h.model){h.model.position.copy(h.ray.worldToLocal(shown.clone()));h.model.scale.setScalar(1)}
@@ -1493,7 +1639,10 @@ function attacks(dt){
     h.cd-=dt;
     if(menu.visible||deadT>0||h.grab)continue;
 
-    const w=WEAPONS[h.weapon], a=shown.clone();
+    poseHand(h);
+    const bare=monster&&h.weapon==='fist';
+    const w=bare?{len:0,dmg:isBrute()?6:3,min:1.1,push:isBrute()?10:4}:WEAPONS[h.weapon], a=shown.clone();
+    if(bare&&h.pointing)a.copy(h.ball.localToWorld(V(h.side==='left'?.043:-.043,-.01,-.17)));
     const b=w.len?a.clone().addScaledVector(forward(h.ray),w.len*PS):a.clone();
     const tip=h.tip?b.distanceTo(h.tip)/dt:0;h.tip=b.clone();
     const speed=Math.max(h.vel.length(),w.len?tip:0);
@@ -1513,7 +1662,9 @@ function attacks(dt){
           if(q.distanceTo(c)<part.r+(line?.06:.11)*(h.weapon==='maul'?5:PS)){at=q.clone();break}
         }
         if(!at)continue;
+        if(isBrute()&&part.name==='head'&&speed>2.2){popAll(d);buzz(h,1,250);break}
         hit(d,part,w.dmg+(speed>5?1:0),dir,w.push,h.weapon==='fist'||!!w.blunt,at);
+        if(bare&&!part.off&&dummies.includes(d))fleshHole(part,at);
         if(w.saw){part.cool=.12;bleed(at,40,V(),3)}
         buzz(h,1,80);
       }
@@ -1537,7 +1688,11 @@ function fireHook(h){
   const line=new THREE.Mesh(cableGeo,cableMat);scene.add(line);
   h.hook={point,npc,line};buzz(h,1,80);beep(600,.12,'square',.2);
   if(point)hands.forEach(k=>k.anchor=null);
-  else{const t=npc.parts[0];hit(npc,t,1,ray.direction.clone(),0,false)}
+  else{
+    const head=npc.parts.find(q=>q.name==='head'&&!q.off);
+    if(head&&partPoints(head).some(c=>ray.distanceToPoint(c)<head.r+.08)){sndCrack();hit(npc,head,999,ray.direction.clone().multiplyScalar(5),1,false);buzz(h,1,200)}
+    else{const t=npc.parts[0];hit(npc,t,1,ray.direction.clone(),0,false)}
+  }
 }
 function unhook(h){if(h.hook){scene.remove(h.hook.line);h.hook=null}}
 function updateHooks(dt){
@@ -1579,6 +1734,7 @@ function items(){
     {label:monster&&form==='mutant'?'🙂 Стать собой':'👹 Стать монстром',act:()=>monster&&form==='mutant'?setMonster(false):setForm('mutant')},
     {label:monster&&form==='grappler'?'🙂 Стать собой':'🪝 Стать Грапплером',act:()=>monster&&form==='grappler'?setMonster(false):setForm('grappler')},
     {label:isPick()?'🙂 Стать собой':'⛏ Стать Киркой',act:()=>isPick()?setMonster(false):setForm('pick')},
+    {label:isBrute()?'🙂 Стать собой':'🦍 Стать Брутом',act:()=>isBrute()?setMonster(false):setForm('brute')},
     {label:'🌐 Язык: русский',act:()=>{lang=(lang+1)%3;rebuildDouble()},stay:true},
     {label:'👁 Вид: '+['обычный','лицо','спина'][view],act:()=>{view=(view+1)%3;rebuildDouble()},stay:true},
     {label:'🎨 '+COLORS[colorI][0],act:()=>{colorI=(colorI+1)%COLORS.length;MONSTER=COLORS[colorI][1];restyle()},stay:true},
@@ -1644,7 +1800,7 @@ function clearAll(){
   gibs.splice(0).forEach(g=>scene.remove(g.m));
   guts.splice(0).forEach(removeGuts);pools.splice(0).forEach(p=>scene.remove(p.m));
   for(let i=solids.length-1;i>=0;i--)if(solids[i].temp){scene.remove(solids[i].m);solids.splice(i,1)}
-  smears.splice(0).forEach(m=>m.parent?.remove(m));
+  healBody();smears.splice(0).forEach(m=>m.parent?.remove(m));
   stains.forEach(im=>wipe(im,STAINS));drop.forEach(d=>d.life=0);wipe(drops,DROPS);
   hands.forEach(h=>h.anchor=null);
 }
@@ -1654,7 +1810,7 @@ function buttons(){
     if(!h.pad)continue;
     const down=i=>{const now=!!h.pad.buttons[i]?.pressed, first=now&&!h.btn[i];h.btn[i]=now;return first};
     if(isPick()&&h.side==='right'){
-      const want=(h.pad.axes[3]||0)>.7?.72:1.35;legL+=(want-legL)*.2;
+      const want=(h.pad.axes[3]||0)>.7?1:1.7;legL+=(want-legL)*.2;
     }
     const trigger=down(0), squeeze=!!h.pad.buttons[1]?.pressed, squeezeStart=down(1), a=down(4), b=down(5);
     if(squeezeStart&&!menu.visible)grab(h);
@@ -1668,13 +1824,13 @@ function buttons(){
       if(click&&h.side==='left')dash();
     }
     if((h.side==='left'&&(a||b))||(h.side==='right'&&a&&h.weapon==='spawner'))toggleMenu();
-    if(h.side==='right'&&b)equip(h,h.weapon==='spawner'?'fist':'spawner');
+    if(h.side==='right'&&b)equip(h,monster?(h.weapon==='fist'?formWeapon():'fist'):(h.weapon==='spawner'?'fist':'spawner'));
     const w=WEAPONS[h.weapon];
     if(menu.visible){
       const i=pointed(h);
       if(i>=0){
         over=i;
-        if(trigger){const item=buttonsList[i];buzz(h,.5,40);if(!item.stay)toggleMenu();item.act(h);if(item.stay)drawMenu()}
+        if(trigger){const item=buttonsList[i];beep(880,.05,'sine',.08);buzz(h,.5,40);if(!item.stay)toggleMenu();item.act(h);if(item.stay)drawMenu()}
       }
     }else if(!h.grab&&h.weapon==='grapple'){
       if(trigger)fireHook(h);
@@ -1708,7 +1864,7 @@ renderer.setAnimationLoop(()=>{
     rig.updateMatrixWorld(true);
     buttons();move(dt);
     rig.updateMatrixWorld(true);
-    attacks(dt);updateGrabs(dt);updateHooks(dt);status(dt);abilities(dt);updateDouble();
+    attacks(dt);updateGrabs(dt);updateHooks(dt);status(dt);abilities(dt);updateDouble();ambience(dt);
   }
   updateGibs(dt);updateDrops(dt);updateMist(dt);
   sun.position.set(rig.position.x+5,rig.position.y+14,rig.position.z+3);sun.target.position.copy(rig.position);sun.target.updateMatrixWorld();
